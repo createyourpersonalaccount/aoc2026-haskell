@@ -140,6 +140,7 @@ test-suite aoc-inspection
     main-is:          InspectionSpec.hs
     hs-source-dirs:   test
                     , src
+    other-modules:    Aoc.IntCounter.Strict
     build-depends:    base
                     , containers
                     , inspection-testing
