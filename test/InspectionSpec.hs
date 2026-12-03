@@ -1,4 +1,4 @@
-module Main where
+module InspectionSpec where
 
 import Aoc.IntCounter.Strict ()
 
