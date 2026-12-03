@@ -23,8 +23,7 @@ increment k = M.insertWith (+) k 1
 
 -- | Convert a list to an 'IntCounter'.
 fromList :: [Int] -> IntCounter
-fromList =
-  foldl' (\m x -> M.insertWith (+) x 1 m) M.empty
+fromList xs =
   -- These tuples are fused and eliminated; we know this by peering
   -- into the implementation of M.fromListWith which uses INLINE.
   --
@@ -35,7 +34,7 @@ fromList =
   -- TODO: Use
   -- <https://hackage.haskell.org/package/inspection-testing> to
   -- verify that they are always inlined correctly even in the future.
-  -- M.fromListWith (+) ((,1) <$> xs)
+  M.fromListWith (+) ((,1) <$> xs)
 
 #ifdef INSPECTION
 inspect $ hasNoType 'fromList ''(,)
