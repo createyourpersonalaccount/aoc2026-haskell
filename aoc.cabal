@@ -137,7 +137,7 @@ test-suite aoc-inspection
                     , rts-options
 
     type:             exitcode-stdio-1.0
-    main-is:          InspectionSpec.hs
+    main-is:          Inspection/Main.hs
     hs-source-dirs:   test
                     , src
     other-modules:    Aoc.IntCounter.Strict
